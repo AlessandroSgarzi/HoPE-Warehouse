@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>HoPE Liceo Roiti Warehouse</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-accent">HoPE</span> Liceo Roiti Warehouse
+  </div>
+  <div class="topbar-right">
+    <span id="ruolo" class="role-label">Modalità: Solo visualizzazione</span>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="hero">
+    <h1>HoPE Liceo Roiti Warehouse</h1>
+    <p class="subtitle">
+      Sistema di gestione del magazzino per il laboratorio del Liceo Roiti.
+    </p>
+  </section>
+
+  <section class="card login-card">
+    <h2>Accesso</h2>
+    <div class="login-buttons">
+      <button class="btn primary" onclick="loginCoordinator()">Login Coordinatore</button>
+      <button class="btn secondary" onclick="loginMentor()">Login Mentor</button>
+    </div>
+    <p class="hint">Senza login puoi comunque consultare l’inventario.</p>
+  </section>
+
+  <!-- FORM COORDINATORE -->
+  <section class="card" id="form" style="display:none;">
+    <h2>Aggiungi oggetto</h2>
+    <div class="form-grid">
+      <input id="nome" placeholder="Nome oggetto">
+      <input id="categoria" placeholder="Categoria">
+      <input id="descrizione" placeholder="Descrizione">
+      <input id="quantita" type="number" placeholder="Quantità">
+      <input id="luogo" placeholder="Luogo">
+    </div>
+    <button class="btn primary" onclick="addItem()">Aggiungi</button>
+  </section>
+
+  <!-- INVENTARIO -->
+  <section class="card">
+    <div class="inventory-header">
+      <h2>Inventario</h2>
+      <input 
+        type="text" 
+        id="search" 
+        placeholder="Cerca per nome, categoria, descrizione, luogo..." 
+        oninput="filtraTabella()"
+        class="search-input"
+      >
+    </div>
+
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Quantità</th>
+            <th>Descrizione</th>
+            <th>Luogo</th>
+            <th>Data prestito</th>
+            <th>Disponibile</th>
+            <th>Preso da</th>
+            <th>Azione</th>
+          </tr>
+        </thead>
+        <tbody id="tabella"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>HoPE Liceo Roiti Warehouse</span>
+</footer>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
